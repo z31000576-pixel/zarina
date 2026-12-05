@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luxury — парфюмерия</title>
+  <style>
+    :root {
+      --night: #0e1a2c;
+      --night-line: #2a3d5a;
+      --snow: #eef2f7;
+      --snow-line: #c7d2e0;
+      --ink: #142033;
+      --ink-muted: #5b6b82;
+      --champagne: #e3c57f;
+      --champagne-deep: #b8914a;
+      --error: #b3261e;
+      --font: "Bodoni Moda", "Didot", "Bodoni 72", "Times New Roman", serif;
+      --sans: "Jost", "Futura", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body { margin: 0; height: 100%; }
+
+    body {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      min-height: 100vh;
+      background: var(--snow);
+      color: var(--ink);
+      font-family: var(--sans);
+    }
+
+    [hidden] { display: none !important; }
+
+    /* Brand panel */
+    .brand {
+      background:
+        radial-gradient(circle at 30% 20%, #1d3152 0%, transparent 55%),
+        var(--night);
+      color: var(--champagne);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(28px, 4vw, 56px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brand::after {
+      content: "";
+      position: absolute;
+      right: clamp(28px, 5vw, 72px);
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: var(--night-line);
+    }
+
+    .star {
+      font-size: 1.6rem;
+      letter-spacing: 0.3em;
+      color: var(--champagne-deep);
+      margin: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .wordmark {
+      font-family: var(--font);
+      font-size: clamp(4.5rem, 14vw, 13rem);
+      line-height: 0.85;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      margin: auto 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand-note {
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      color: #8fa0b8;
+      margin: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Snow */
+    .flake {
+      position: absolute;
+      top: -10px;
+      color: #dfe8f5;
+      opacity: 0.7;
+      pointer-events: none;
+      animation: fall linear infinite;
+      user-select: none;
+    }
+
+    @keyframes fall {
+      from { transform: translateY(-10px) translateX(0); }
+      to   { transform: translateY(110vh) translateX(20px); }
+    }
+
+    /* Form panel */
+    .auth {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+    }
+
+    .auth-inner {
+      width: 100%;
+      max-width: 340px;
+    }
+
+    h1 {
+      font-family: var(--font);
+      font-weight: 400;
+      font-size: 2.2rem;
+      line-height: 1.15;
+      margin: 0 0 2.25rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .field-label {
+      margin-top: 1.5rem;
+    }
+
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      height: 52px;
+      padding: 0 16px;
+      background: #f8fafc;
+      border: 1px solid var(--snow-line);
+      border-radius: 0;
+      font: inherit;
+      font-size: 1.05rem;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input[type="email"]:focus,
+    input[type="password"]:focus {
+      border-color: var(--night);
+      box-shadow: inset 0 0 0 1px var(--night);
+    }
+
+    button.primary {
+      margin-top: 1.75rem;
+      width: 100%;
+      height: 52px;
+      background: var(--champagne);
+      color: var(--night);
+      border: none;
+      border-radius: 0;
+      font: inherit;
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    button.primary:hover { background: #d9b96b; }
+    button.primary:disabled { opacity: 0.6; cursor: default; }
+
+    button:focus-visible {
+      outline: 2px solid var(--night);
+      outline-offset: 3px;
+    }
+
+    .message {
+      min-height: 1.4em;
+      margin: 1rem 0 0;
+      font-size: 0.92rem;
+      color: var(--error);
+    }
+
+    .switch {
+      margin: 1.25rem 0 0;
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+    }
+
+    .link {
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      color: var(--night);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    .account-email {
+      font-size: 1.05rem;
+      color: var(--ink-muted);
+      margin: -1rem 0 0;
+      word-break: break-all;
+    }
+
+    /* Narrow screens: brand becomes a short band on top */
+    @media (max-width: 760px) {
+      body {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+      }
+      .brand { padding: 28px 24px; min-height: 0; }
+      .brand::after { display: none; }
+      .wordmark { font-size: 3.5rem; margin: 12px 0; }
+      .auth { padding: 40px 24px 56px; align-items: flex-start; }
+      h1 { font-size: 1.9rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .flake { display: none; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="brand">
+    <p class="star">✦ ✦ ✦</p>
+    <p class="wordmark">Luxury</p>
+    <p class="brand-note">парфюмерия</p>
+  </aside>
+
+  <main class="auth">
+    <div class="auth-inner">
+      <!-- Форма входа / регистрации -->
+      <section id="auth-view" hidden>
+        <h1 id="title">Добро пожаловать, войдите в свой аккаунт</h1>
+
+        <form id="auth-form" novalidate>
+          <label for="email">введите свой email</label>
+          <input type="email" id="email" name="email" autocomplete="email" required>
+
+          <label for="password" class="field-label">введите пароль</label>
+          <input type="password" id="password" name="password" autocomplete="current-password" required>
+
+          <div id="confirm-wrap" hidden>
+            <label for="confirm" class="field-label">повторите пароль</label>
+            <input type="password" id="confirm" name="confirm" autocomplete="new-password">
+          </div>
+
+          <p class="message" id="message" role="alert" aria-live="polite"></p>
+
+          <button type="submit" class="primary" id="submit">Войти</button>
+        </form>
+
+        <p class="switch">
+          <span id="switch-text">Нет аккаунта?</span>
+          <button type="button" class="link" id="switch-btn">Зарегистрироваться</button>
+        </p>
+      </section>
+
+      <!-- Экран после входа -->
+      <section id="account-view" hidden>
+        <h1>Добро пожаловать!</h1>
+        <p class="account-email" id="account-email"></p>
+        <button type="button" class="primary" id="logout">Выйти</button>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    // Falling snow inside the brand panel only
+    (function () {
+      var panel = document.querySelector('.brand');
+      var count = 40;
+      for (var i = 0; i < count; i++) {
+        var f = document.createElement('span');
+        f.className = 'flake';
+        f.textContent = '❄';
+        f.style.left = Math.random() * 100 + '%';
+        f.style.fontSize = (8 + Math.random() * 14) + 'px';
+        f.style.animationDuration = (9 + Math.random() * 12) + 's';
+        f.style.animationDelay = (-Math.random() * 20) + 's';
+        f.style.opacity = (0.3 + Math.random() * 0.5).toFixed(2);
+        panel.appendChild(f);
+      }
+    })();
+
+    // Авторизация
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      var authView = $('auth-view'), accountView = $('account-view');
+      var form = $('auth-form'), message = $('message');
+      var mode = 'login';
+
+      function setMode(next) {
+        mode = next;
+        var reg = mode === 'register';
+        $('title').textContent = reg
+          ? 'Создайте аккаунт'
+          : 'Добро пожаловать, войдите в свой аккаунт';
+        $('submit').textContent = reg ? 'Зарегистрироваться' : 'Войти';
+        $('switch-text').textContent = reg ? 'Уже есть аккаунт?' : 'Нет аккаунта?';
+        $('switch-btn').textContent = reg ? 'Войти' : 'Зарегистрироваться';
+        $('confirm-wrap').hidden = !reg;
+        $('confirm').required = reg;
+        $('password').autocomplete = reg ? 'new-password' : 'current-password';
+        message.textContent = '';
+      }
+
+      function showAccount(user) {
+        $('account-email').textContent = user.email;
+        authView.hidden = true;
+        accountView.hidden = false;
+      }
+
+      function showAuth() {
+        accountView.hidden = true;
+        authView.hidden = false;
+        form.reset();
+        setMode('login');
+      }
+
+      function api(url, body) {
+        return fetch(url, {
+          method: body === undefined ? 'GET' : 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: body === undefined ? undefined : JSON.stringify(body)
+        }).then(function (res) {
+          return res.json().catch(function () { return {}; }).then(function (data) {
+            if (!res.ok) throw new Error(data.error || 'Ошибка запроса');
+            return data;
+          });
+        });
+      }
+
+      $('switch-btn').addEventListener('click', function () {
+        setMode(mode === 'login' ? 'register' : 'login');
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        message.textContent = '';
+
+        var email = $('email').value.trim();
+        var password = $('password').value;
+
+        if (!email || !password) {
+          message.textContent = 'Заполните email и пароль';
+          return;
+        }
+        if (mode === 'register') {
+          if (password.length < 8) {
+            message.textContent = 'Пароль должен быть не короче 8 символов';
+            return;
+          }
+          if (password !== $('confirm').value) {
+            message.textContent = 'Пароли не совпадают';
+            return;
+          }
+        }
+
+        var btn = $('submit');
+        btn.disabled = true;
+        api(mode === 'register' ? '/api/register' : '/api/login', { email: email, password: password })
+          .then(function (data) { showAccount(data.user); form.reset(); })
+          .catch(function (err) { message.textContent = err.message; })
+          .then(function () { btn.disabled = false; });
+      });
+
+      $('logout').addEventListener('click', function () {
+        api('/api/logout', {}).catch(function () {}).then(showAuth);
+      });
+
+      // При загрузке проверяем, есть ли активная сессия
+      api('/api/me')
+        .then(function (data) { showAccount(data.user); })
+        .catch(function () { showAuth(); });
+    })();
+  </script>
+</body>
+</html>
